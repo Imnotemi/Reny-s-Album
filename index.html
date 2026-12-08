@@ -24,12 +24,26 @@ footer{text-align:center;padding:30px;color:#a17c7c}@media(max-width:600px){main
 </style>
 </head>
 <body>
+<audio id="backgroundMusic" autoplay loop preload="auto" aria-hidden="true">
+<source src="https://upsbesrdnxzccdilngvw.supabase.co/storage/v1/object/public/Musica/One%20Less%20Lonely%20Girl.mp3" type="audio/mpeg">
+</audio>
 <header><h1>Álbum de recuerdos de Reny ❤️</h1><p>Un recuerdo por cada sábado ❤️</p></header>
 <div class="toolbar"><button id="adminBtn">Acceso administrador</button><button class="secondary" id="logoutBtn" style="display:none">Cerrar sesión</button></div>
 <div id="loginBox"><input id="email" type="email" placeholder="Correo administrador" autocomplete="username"><input id="password" type="password" placeholder="Contraseña" autocomplete="current-password"><button id="loginBtn">Iniciar sesión</button> <button class="secondary" id="cancelLogin">Cancelar</button><div id="loginMessage"></div></div>
 <div id="status">Preparando álbum…</div><main id="album"></main><footer>Hecho con cariño para Reny ❤️</footer>
 <script>
 'use strict';
+
+// Música de fondo: reproducción en bucle al 50 %.
+const backgroundMusic=document.getElementById("backgroundMusic");
+backgroundMusic.volume=0.5;
+async function startBackgroundMusic(){
+ try{await backgroundMusic.play();window.removeEventListener("pointerdown",startBackgroundMusic);window.removeEventListener("keydown",startBackgroundMusic)}
+ catch(_error){}
+}
+window.addEventListener("pointerdown",startBackgroundMusic);
+window.addEventListener("keydown",startBackgroundMusic);
+startBackgroundMusic();
 const SUPABASE_URL="https://upsbesrdnxzccdilngvw.supabase.co";
 const SUPABASE_KEY="sb_publishable_8fBljStSrnIplI2IANq98g_ra_4LXbk";
 const BUCKET="reny-photos", ADMIN_EMAIL="emilianoluna3017@gmail.com";
