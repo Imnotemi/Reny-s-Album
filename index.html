@@ -24,9 +24,7 @@ footer{text-align:center;padding:30px;color:#a17c7c}@media(max-width:600px){main
 </style>
 </head>
 <body>
-<audio id="backgroundMusic" autoplay loop preload="auto" aria-hidden="true">
-<source src="https://upsbesrdnxzccdilngvw.supabase.co/storage/v1/object/public/Musica/One%20Less%20Lonely%20Girl.mp3" type="audio/mpeg">
-</audio>
+<audio id="backgroundMusic" autoplay preload="auto" aria-hidden="true"></audio>
 <header><h1>Álbum de recuerdos de Reny ❤️</h1><p>Un recuerdo por cada sábado ❤️</p></header>
 <div class="toolbar"><button id="adminBtn">Acceso administrador</button><button class="secondary" id="logoutBtn" style="display:none">Cerrar sesión</button></div>
 <div id="loginBox"><input id="email" type="email" placeholder="Correo administrador" autocomplete="username"><input id="password" type="password" placeholder="Contraseña" autocomplete="current-password"><button id="loginBtn">Iniciar sesión</button> <button class="secondary" id="cancelLogin">Cancelar</button><div id="loginMessage"></div></div>
@@ -34,9 +32,21 @@ footer{text-align:center;padding:30px;color:#a17c7c}@media(max-width:600px){main
 <script>
 'use strict';
 
-// Música de fondo: reproducción en bucle al 50 %.
+// Playlist de fondo: reproduce las canciones en orden y vuelve a empezar.
 const backgroundMusic=document.getElementById("backgroundMusic");
+const playlist=[
+ "https://upsbesrdnxzccdilngvw.supabase.co/storage/v1/object/public/Musica/One%20Less%20Lonely%20Girl.mp3",
+ "https://upsbesrdnxzccdilngvw.supabase.co/storage/v1/object/public/Musica/Taylor%20Swift%20-%20Paper%20Rings%20(Official%20Audio).mp3",
+ "https://upsbesrdnxzccdilngvw.supabase.co/storage/v1/object/public/Musica/Ed%20Sheeran%20-%20Perfect.mp3"
+];
+let currentTrack=0;
 backgroundMusic.volume=0.5;
+backgroundMusic.src=playlist[currentTrack];
+backgroundMusic.addEventListener("ended",()=>{
+ currentTrack=(currentTrack+1)%playlist.length;
+ backgroundMusic.src=playlist[currentTrack];
+ backgroundMusic.play().catch(()=>{});
+});
 async function startBackgroundMusic(){
  try{await backgroundMusic.play();window.removeEventListener("pointerdown",startBackgroundMusic);window.removeEventListener("keydown",startBackgroundMusic)}
  catch(_error){}
